@@ -17,7 +17,7 @@ public class BulletMarine() : CardMarine(1, CardType.Attack, CardRarity.Token, T
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
-    protected override void OnUpgrade() => this.DynamicVars.Damage.UpgradeValueBy(2);
+    protected override void OnUpgrade() =>  DynamicVars.Damage.UpgradeValueBy(2);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

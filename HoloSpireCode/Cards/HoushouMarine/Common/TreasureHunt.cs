@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -21,7 +17,7 @@ public class TreasureHuntMarine() : CardMarine(1, CardType.Skill, CardRarity.Com
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).ModifyAmount(DynamicVars["Coin"].IntValue);
+        await MarineCmd.GainCoin(DynamicVars["Coin"].IntValue, Owner.PlayerCombatState!);
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }
 }

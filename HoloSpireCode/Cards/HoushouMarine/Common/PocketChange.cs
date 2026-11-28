@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -22,7 +18,7 @@ public class PocketChangeMarine() : CardMarine(0, CardType.Skill, CardRarity.Com
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).ModifyAmount(DynamicVars["Coin"].IntValue);
+        await MarineCmd.GainCoin(DynamicVars["Coin"].IntValue, Owner.PlayerCombatState!);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
 }

@@ -17,7 +17,7 @@ public class PirateGambitMarine : CardMarine
     }
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade() => this.DynamicVars.Energy.UpgradeValueBy(1);
+    protected override void OnUpgrade() =>  DynamicVars.Energy.UpgradeValueBy(1);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

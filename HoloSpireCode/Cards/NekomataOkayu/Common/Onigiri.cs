@@ -16,7 +16,7 @@ public class OnigiriOkayu() : CardOkayu(1, CardType.Skill, CardRarity.Common, Ta
     public override bool GainsBlock => true;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeywordOkayu.Food];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
-    protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3);
+    protected override void OnUpgrade() =>  DynamicVars.Block.UpgradeValueBy(3);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

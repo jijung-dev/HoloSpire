@@ -15,8 +15,8 @@ public class ReinforcedHullMarine() : CardMarine(1, CardType.Skill, CardRarity.U
 
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Block.UpgradeValueBy(3);
-        this.DynamicVars.Cards.UpgradeValueBy(1);
+         DynamicVars.Block.UpgradeValueBy(3);
+         DynamicVars.Cards.UpgradeValueBy(1);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

@@ -13,7 +13,7 @@ public class CannonBarrageMarine() : CardMarine(2, CardType.Attack, CardRarity.U
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>(), HoverTipFactory.FromCard<CannonBallMarine>()];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade() => this.DynamicVars.Damage.UpgradeValueBy(2);
+    protected override void OnUpgrade() =>  DynamicVars.Damage.UpgradeValueBy(2);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

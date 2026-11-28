@@ -19,7 +19,7 @@ public class TwinSlashMarine : CardMarine
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(2);
+         DynamicVars.Damage.UpgradeValueBy(2);
         CustomResources<PirateCoin>.Cost(this)?.UpgradeCostBy(-5);
     }
 

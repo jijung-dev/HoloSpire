@@ -22,5 +22,17 @@
     "HOLOSPIRE-BARRELS_POWER.title": "Barrels",
     "HOLOSPIRE-PIRATE_MARK_POWER.description": "Whenever you deal unblocked attack damage to this enemy this turn, gain [blue]5[/blue]{pirateCoinIcon}.",
     "HOLOSPIRE-PIRATE_MARK_POWER.smartDescription": "Whenever you deal unblocked attack damage to this enemy this turn, gain [blue]{Amount}[/blue]{pirateCoinIcon}.",
-    "HOLOSPIRE-PIRATE_MARK_POWER.title": "Pirate's Mark"
+    "HOLOSPIRE-PIRATE_MARK_POWER.title": "Pirate's Mark",
+    "HOLOSPIRE-TAKARA_POWER.description": "At the start of your turn, gain [blue]5[/blue]{pirateCoinIcon}.",
+    "HOLOSPIRE-TAKARA_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue]{pirateCoinIcon}.",
+    "HOLOSPIRE-TAKARA_POWER.title": "Takara",
+    "HOLOSPIRE-TREASURE_EMPIRE_POWER.description": "[gold]Bullets[/gold] or [gold]Cannon Balls[/gold] apply [blue]1[/blue] [gold]Bounty[/gold].",
+    "HOLOSPIRE-TREASURE_EMPIRE_POWER.smartDescription": "[gold]Bullets[/gold] or [gold]Cannon Balls[/gold] apply [blue]{Amount}[/blue] [gold]Bounty[/gold].",
+    "HOLOSPIRE-TREASURE_EMPIRE_POWER.title": "Treasure Empire",
+    "HOLOSPIRE-ARMED_BUSINESS_POWER.description": "Whenever a [gold]Bullet[/gold] or a [gold]Cannon Ball[/gold] deal unblocked attack damage, gain [blue]5[/blue]{pirateCoinIcon}.",
+    "HOLOSPIRE-ARMED_BUSINESS_POWER.smartDescription": "Whenever a [gold]Bullet[/gold] or a [gold]Cannon Ball[/gold] deal unblocked attack damage, gain [blue]{Amount}[/blue]{pirateCoinIcon}.",
+    "HOLOSPIRE-ARMED_BUSINESS_POWER.title": "Armed Business",
+    "HOLOSPIRE-EXTRA_POWDER_POWER.description": "[gold]Bullet[/gold] or [gold]Cannon Ball[/gold] deal additional damage.",
+    "HOLOSPIRE-EXTRA_POWDER_POWER.smartDescription": "[gold]Bullet[/gold] or [gold]Cannon Ball[/gold] deal [blue]{Amount}[/blue] additional damage.",
+    "HOLOSPIRE-EXTRA_POWDER_POWER.title": "Extra Powder"
 }

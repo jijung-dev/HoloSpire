@@ -1,8 +1,6 @@
-using BaseLib.Abstracts;
 using BaseLib.Extensions;
 
 using HoloSpire.HoloSpireCode.Powers;
-using HoloSpire.HoloSpireCode.Resources;
 
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -19,7 +17,7 @@ public class TreasureVaultMarine() : CardMarine(2, CardType.Skill, CardRarity.Un
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
-        CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).ModifyAmount(10);
+        await MarineCmd.GainCoin(10, Owner.PlayerCombatState!);
         await PowerCmd.Apply<CoinNextTurnPower>(choiceContext, cardPlay.Target!, DynamicVars.Power<CoinNextTurnPower>().BaseValue, Owner.Creature, this);
     }
 }

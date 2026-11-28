@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -16,7 +12,7 @@ public class GinkoMarine() : CardMarine(1, CardType.Skill, CardRarity.Basic, Tar
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).ModifyAmount(DynamicVars["Coin"].IntValue);
+        await MarineCmd.GainCoin(DynamicVars["Coin"].IntValue, Owner.PlayerCombatState!);
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
     }
 }

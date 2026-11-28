@@ -21,7 +21,7 @@ public class FortuneProtectionMarine : CardMarine
     public override bool GainsBlock => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new EnergyVar(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip];
-    protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(2);
+    protected override void OnUpgrade() =>  DynamicVars.Block.UpgradeValueBy(2);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

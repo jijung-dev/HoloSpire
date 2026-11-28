@@ -20,7 +20,7 @@ public class GoldenGuardMarine : CardMarine
     protected override void OnUpgrade()
     {
         CustomResources<PirateCoin>.Cost(this)?.UpgradeCostBy(-5);
-        this.DynamicVars.Block.UpgradeValueBy(3);
+         DynamicVars.Block.UpgradeValueBy(3);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

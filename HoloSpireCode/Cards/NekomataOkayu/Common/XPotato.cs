@@ -18,7 +18,7 @@ public class XPotatoOkayu() : CardOkayu(1, CardType.Attack, CardRarity.Common, T
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new DynamicVar("DamageFood", 8)];
     protected override void OnUpgrade()
     {
-        this.DynamicVars.Damage.UpgradeValueBy(3);
+         DynamicVars.Damage.UpgradeValueBy(3);
         DynamicVars["DamageFood"].UpgradeValueBy(4);
     }
 

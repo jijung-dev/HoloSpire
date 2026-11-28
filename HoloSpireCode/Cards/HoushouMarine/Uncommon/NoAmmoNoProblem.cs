@@ -14,7 +14,7 @@ public class NoAmmoNoProblemMarine() : CardMarine(2, CardType.Skill, CardRarity.
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>()];
 
-    protected override void OnUpgrade() => this.DynamicVars.Block.UpgradeValueBy(3);
+    protected override void OnUpgrade() =>  DynamicVars.Block.UpgradeValueBy(3);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

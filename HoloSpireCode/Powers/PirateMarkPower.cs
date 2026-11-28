@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -22,7 +18,7 @@ public sealed class PirateMarkPower : HoloSpirePower
     {
         if (target == Owner && props.IsPoweredAttack() && result.UnblockedDamage > 0)
         {
-            CustomResources<PirateCoin>.Get(dealer!.Player!.PlayerCombatState!).ModifyAmount(Amount);
+            await MarineCmd.GainCoin(Amount, dealer!.Player!.PlayerCombatState!);
         }
     }
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)

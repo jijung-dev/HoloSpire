@@ -1,8 +1,6 @@
-using BaseLib.Abstracts;
 using BaseLib.Extensions;
 
 using HoloSpire.HoloSpireCode.Powers;
-using HoloSpire.HoloSpireCode.Resources;
 
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -28,7 +26,7 @@ public class PlunderMarine() : CardMarine(0, CardType.Skill, CardRarity.Common, 
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
-        CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).ModifyAmount(DynamicVars["Coin"].IntValue);
+        await MarineCmd.GainCoin(playerCombatState: Owner.PlayerCombatState!, amount: DynamicVars["Coin"].IntValue);
         await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
     }
 }

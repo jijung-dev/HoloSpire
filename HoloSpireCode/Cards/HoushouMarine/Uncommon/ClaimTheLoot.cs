@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -12,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class ClaimTheBountyMarine() : CardMarine(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class ClaimTheLootMarine() : CardMarine(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
@@ -29,6 +25,7 @@ public class ClaimTheBountyMarine() : CardMarine(1, CardType.Attack, CardRarity.
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
         var damageAmount = attackCommand.Results.SelectMany((List<DamageResult> r) => r).Sum((DamageResult r) => r.TotalDamage + r.OverkillDamage);
-        CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).ModifyAmount(damageAmount * 5);
+        await MarineCmd.GainCoin(damageAmount * 5, Owner.PlayerCombatState!);
+
     }
 }

@@ -9,7 +9,7 @@ namespace HoloSpire.HoloSpireCode.Okayu.Cards;
 public class MidnightSnackOkayu() : CardOkayu(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Cards", 1)];
-    protected override void OnUpgrade() => this.DynamicVars["Cards"].UpgradeValueBy(1);
+    protected override void OnUpgrade() =>  DynamicVars["Cards"].UpgradeValueBy(1);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

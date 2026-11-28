@@ -13,7 +13,7 @@ public class CatBiteOkayu() : CardOkayu(0, CardType.Attack, CardRarity.Basic, Ta
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeywordOkayu.Mogumogu];
-    protected override void OnUpgrade() => this.DynamicVars.Damage.UpgradeValueBy(3);
+    protected override void OnUpgrade() =>  DynamicVars.Damage.UpgradeValueBy(3);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

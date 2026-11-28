@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -17,7 +13,7 @@ public sealed class CoinNextTurnPower : HoloSpirePower
     {
         if (player == base.Owner.Player)
         {
-            CustomResources<PirateCoin>.Get(player.PlayerCombatState!).ModifyAmount(Amount);
+            await MarineCmd.GainCoin(Amount, player.PlayerCombatState!);
             await PowerCmd.Remove(this);
         }
     }
