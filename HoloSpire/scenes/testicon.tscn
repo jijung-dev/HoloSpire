@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dv1e7v5wm8d68"]
+
+[sub_resource type="Gradient" id="Gradient_j1vvw"]
+colors = PackedColorArray(1, 0, 0.016666412, 1, 1, 0, 0.016666412, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_udk61"]
+gradient = SubResource("Gradient_j1vvw")
+
+[sub_resource type="Gradient" id="Gradient_laoud"]
+colors = PackedColorArray(0, 1, 0.050980393, 1, 0, 1, 0.050980393, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pjsvi"]
+gradient = SubResource("Gradient_laoud")
+
+[node name="HoloSpire" type="Control" unique_id=928469856]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 128.0
+pivot_offset = Vector2(64, 64)
+metadata/_edit_lock_ = true
+
+[node name="EnergyVfxBack" type="Node2D" parent="." unique_id=945306196]
+position = Vector2(64, 64)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="EnergyVfxBack" unique_id=587504257]
+
+[node name="Layers" type="Control" parent="." unique_id=902356429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Layers" unique_id=1707191803]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_udk61")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="RotationLayers" type="Control" parent="Layers" unique_id=61662563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Layers/RotationLayers" unique_id=1922037241]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(64, 64)
+texture = SubResource("GradientTexture1D_pjsvi")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="EnergyVfxFront" type="Node2D" parent="." unique_id=1597386014]
+position = Vector2(64, 64)
+
+[node name="Label" type="Label" parent="." unique_id=1204428412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 16
+theme_override_constants/shadow_outline_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1

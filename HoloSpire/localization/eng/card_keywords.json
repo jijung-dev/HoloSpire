@@ -1,0 +1,10 @@
+{
+    "HOLOSPIRE-FOOD.description": "Is a Food and can be MoguMogu",
+    "HOLOSPIRE-FOOD.title": "Food",
+    "HOLOSPIRE-MOGUMOGU.description": "Exhaust a [gold]Food[/gold] card and activate its effect",
+    "HOLOSPIRE-MOGUMOGU.title": "MoguMogu",
+    "HOLOSPIRE-CHARMING.description": "On 10 Charming the next attack deal extra damage with each Charmed on the enemy, consuming 10 Charming",
+    "HOLOSPIRE-CHARMING.title": "CHARMING",
+    "HOLOSPIRE-CHARMED.description": "Charming attack deal extra 10% damage every stack of Charmed",
+    "HOLOSPIRE-CHARMED.title": "CHARMED"
+}
