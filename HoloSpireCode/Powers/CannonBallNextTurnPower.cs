@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 
 namespace HoloSpire.HoloSpireCode.Powers;
 
-public sealed class CannonBallNextTurnPower : HoloSpirePower
+public sealed class CannonBallNextTurnPower : PowerMarine
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

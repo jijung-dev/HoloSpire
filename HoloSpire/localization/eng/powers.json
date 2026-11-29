@@ -14,9 +14,9 @@
     "HOLOSPIRE-COIN_NEXT_TURN_POWER.description": "At the start of your next turn, gain [blue]10[/blue]{pirateCoinIcon}.",
     "HOLOSPIRE-COIN_NEXT_TURN_POWER.smartDescription": "At the start of your next turn, gain [blue]{Amount}[/blue]{pirateCoinIcon}.",
     "HOLOSPIRE-COIN_NEXT_TURN_POWER.title": "Coin Vault",
-    "HOLOSPIRE-BULLET_FREE_EXTRA_DAMAGE_POWER.description": "Next [gold]Bullet[/gold] deal double damage and cost nothing.",
-    "HOLOSPIRE-BULLET_FREE_EXTRA_DAMAGE_POWER.smartDescription": "Next [gold]Bullet[/gold] deal double damage and cost nothing.",
-    "HOLOSPIRE-BULLET_FREE_EXTRA_DAMAGE_POWER.title": "Lustful Bullet",
+    "HOLOSPIRE-BULLET_FREE_DOUBLE_DAMAGE_POWER.description": "Next [gold]Bullet[/gold] deal double damage and cost nothing.",
+    "HOLOSPIRE-BULLET_FREE_DOUBLE_DAMAGE_POWER.smartDescription": "Next [gold]Bullet[/gold] deal double damage and cost nothing.",
+    "HOLOSPIRE-BULLET_FREE_DOUBLE_DAMAGE_POWER.title": "Lustful Bullet",
     "HOLOSPIRE-BARRELS_POWER.description": "Whenever you play a [gold]Bullet[/gold] or a [gold]Cannon Ball[/gold], deal [blue]3[/blue] damage to a random enemy.",
     "HOLOSPIRE-BARRELS_POWER.smartDescription": "Whenever you play a [gold]Bullet[/gold] or a [gold]Cannon Ball[/gold], deal [blue]{Amount}[/blue] damage to a random enemy.",
     "HOLOSPIRE-BARRELS_POWER.title": "Barrels",
@@ -34,5 +34,11 @@
     "HOLOSPIRE-ARMED_BUSINESS_POWER.title": "Armed Business",
     "HOLOSPIRE-EXTRA_POWDER_POWER.description": "[gold]Bullet[/gold] or [gold]Cannon Ball[/gold] deal additional damage.",
     "HOLOSPIRE-EXTRA_POWDER_POWER.smartDescription": "[gold]Bullet[/gold] or [gold]Cannon Ball[/gold] deal [blue]{Amount}[/blue] additional damage.",
-    "HOLOSPIRE-EXTRA_POWDER_POWER.title": "Extra Powder"
+    "HOLOSPIRE-EXTRA_POWDER_POWER.title": "Extra Powder",
+    "HOLOSPIRE-GOLDEN_AMMUNITION_POWER.description": "Whenever you gain or spend {pirateCoinIcon}, deal [blue]6[/blue] damage to a random enemy.",
+    "HOLOSPIRE-GOLDEN_AMMUNITION_POWER.smartDescription": "Whenever you gain or spend {pirateCoinIcon}, deal [blue]{Amount}[/blue] damage to a random enemy.",
+    "HOLOSPIRE-GOLDEN_AMMUNITION_POWER.title": "Golden Ammunition",
+    "HOLOSPIRE-COVERING_FIRE_POWER.description": "Whenever [gold]Bullet[/gold] or [gold]Cannon Ball[/gold] deal unblocked attack damage, gain [blue]3[/blue] [gold]Block[/gold].",
+    "HOLOSPIRE-COVERING_FIRE_POWER.smartDescription": "Whenever [gold]Bullet[/gold] or [gold]Cannon Ball[/gold] deal unblocked attack damage, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+    "HOLOSPIRE-COVERING_FIRE_POWER.title": "Covering Fire"
 }

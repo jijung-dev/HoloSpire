@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Powers;
 
-public sealed class CharmingPower : HoloSpirePower
+public sealed class CharmingPower : PowerMarine
 {
     private class Data
     {

@@ -18,7 +18,7 @@ public class DirtyDealMarine() : CardMarine(0, CardType.Attack, CardRarity.Commo
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
-        await MarineCmd.GainCoin(DynamicVars["Coin"].IntValue, Owner.PlayerCombatState!);
+        await MarineCmd.CoinModify(choiceContext, Owner, DynamicVars["Coin"].IntValue, this);
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)

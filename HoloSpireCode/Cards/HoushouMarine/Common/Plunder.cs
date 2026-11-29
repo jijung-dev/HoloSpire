@@ -26,7 +26,7 @@ public class PlunderMarine() : CardMarine(0, CardType.Skill, CardRarity.Common, 
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
-        await MarineCmd.GainCoin(playerCombatState: Owner.PlayerCombatState!, amount: DynamicVars["Coin"].IntValue);
+        await MarineCmd.CoinModify(choiceContext, Owner, DynamicVars["Coin"].IntValue, this);
         await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
     }
 }

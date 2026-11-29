@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Powers;
 
-public sealed class BarrelsPower : HoloSpirePower
+public sealed class BarrelsPower : PowerMarine
 {
     public override PowerType Type => PowerType.Buff;
 

@@ -14,6 +14,7 @@ public class WantedPosterMarine() : CardMarine(0, CardType.Skill, CardRarity.Com
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BountyPower>(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BountyPower>()];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override void OnUpgrade() => DynamicVars.Power<BountyPower>().UpgradeValueBy(1);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

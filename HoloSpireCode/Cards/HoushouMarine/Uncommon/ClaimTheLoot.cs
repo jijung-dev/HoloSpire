@@ -25,7 +25,6 @@ public class ClaimTheLootMarine() : CardMarine(1, CardType.Attack, CardRarity.Un
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
         var damageAmount = attackCommand.Results.SelectMany((List<DamageResult> r) => r).Sum((DamageResult r) => r.TotalDamage + r.OverkillDamage);
-        await MarineCmd.GainCoin(damageAmount * 5, Owner.PlayerCombatState!);
-
+        await MarineCmd.CoinModify(choiceContext, Owner, damageAmount * 5, this);
     }
 }

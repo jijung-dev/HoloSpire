@@ -18,7 +18,7 @@ public class PocketChangeMarine() : CardMarine(0, CardType.Skill, CardRarity.Com
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await MarineCmd.GainCoin(DynamicVars["Coin"].IntValue, Owner.PlayerCombatState!);
+        await MarineCmd.CoinModify(choiceContext, Owner, DynamicVars["Coin"].IntValue, this);
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }
 }

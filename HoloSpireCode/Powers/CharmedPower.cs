@@ -2,7 +2,7 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 
 namespace HoloSpire.HoloSpireCode.Powers;
 
-public sealed class CharmedPower : HoloSpirePower
+public sealed class CharmedPower : PowerMarine
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;

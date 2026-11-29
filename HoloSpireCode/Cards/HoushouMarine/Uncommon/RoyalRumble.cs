@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,8 +9,8 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
 public class RoyalRumbleMarine() : CardMarine(4, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12, ValueProp.Move)];
-    protected override void OnUpgrade() =>  DynamicVars.Damage.UpgradeValueBy(3);
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12, ValueProp.Move), new IntVar("ReduceCount", 0)];
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -25,9 +21,17 @@ public class RoyalRumbleMarine() : CardMarine(4, CardType.Attack, CardRarity.Unc
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
     }
-    public override Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
+    public override Task AfterCoinSpent(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
     {
-        EnergyCost.AddThisTurn(-(CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).Amount / 15));
+        IntVar currentCount = (IntVar)DynamicVars["ReduceCount"];
+        currentCount.UpgradeValueBy(amount);
+
+        if (currentCount.IntValue >= 15)
+        {
+            EnergyCost.AddThisCombat(-1);
+            currentCount.UpgradeValueBy(-15);
+        }
+        DynamicVars["ReduceCount"].BaseValue = currentCount.IntValue;
         return Task.CompletedTask;
     }
 }

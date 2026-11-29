@@ -17,7 +17,7 @@ public class TreasureVaultMarine() : CardMarine(2, CardType.Skill, CardRarity.Un
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
-        await MarineCmd.GainCoin(10, Owner.PlayerCombatState!);
-        await PowerCmd.Apply<CoinNextTurnPower>(choiceContext, cardPlay.Target!, DynamicVars.Power<CoinNextTurnPower>().BaseValue, Owner.Creature, this);
+        await MarineCmd.CoinModify(choiceContext, Owner, 10, this);
+        await PowerCmd.Apply<CoinNextTurnPower>(choiceContext, Owner.Creature, DynamicVars.Power<CoinNextTurnPower>().IntValue, Owner.Creature, this);
     }
 }

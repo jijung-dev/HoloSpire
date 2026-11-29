@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Powers;
 
-public sealed class ExtraPowderPower : HoloSpirePower
+public sealed class ExtraPowderPower : PowerMarine
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -29,7 +29,7 @@ public sealed class ExtraPowderPower : HoloSpirePower
         {
             return 0;
         }
-        if (card.GetType() == typeof(BulletMarine) || card.GetType() == typeof(CannonBallMarine))
+        if (card.GetType() != typeof(BulletMarine) && card.GetType() != typeof(CannonBallMarine))
         {
             return 0;
         }

@@ -11,11 +11,11 @@ using MegaCrit.Sts2.Core.Runs;
 
 public static class OkayuCmd
 {
-    public static async Task MoguMogu(PlayerChoiceContext choiceContext, Player Owner)
+    public static async Task MoguMogu(PlayerChoiceContext choiceContext, Player owner)
     {
-        IEnumerable<CardModel> munchableCards = CardPile.GetCards(Owner, PileType.Discard).Where(card => card.Keywords.Contains(CardKeywordOkayu.Food));
+        IEnumerable<CardModel> munchableCards = CardPile.GetCards(owner, PileType.Discard).Where(card => card.Keywords.Contains(CardKeywordOkayu.Food));
 
-        CardModel? card = (await CardSelectCmd.FromSimpleGrid(choiceContext, munchableCards.ToList(), Owner, new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1))).FirstOrDefault();
+        CardModel? card = (await CardSelectCmd.FromSimpleGrid(choiceContext, munchableCards.ToList(), owner, new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1))).FirstOrDefault();
         if (card == null) return;
         if (!CombatManager.Instance.IsOverOrEnding)
         {
@@ -23,7 +23,7 @@ public static class OkayuCmd
             IRunState? runState = card.RunState ?? card.Owner.RunState;
             await CardPileCmd.Add(card, PileType.Exhaust, CardPilePosition.Bottom, null);
             //New history possible?
-            //CombatManager.Instance.History.CardExhausted(combatState, card);
+            CombatManager.Instance.History.CardExhausted(combatState, card);
             await HooksOkayu.OnCardMoguMogu(runState, combatState, choiceContext, card);
         }
     }

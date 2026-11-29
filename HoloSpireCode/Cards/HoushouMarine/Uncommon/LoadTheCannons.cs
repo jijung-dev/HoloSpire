@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,18 +6,13 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class LoadTheCannonsMarine : CardMarine
+public class LoadTheCannonsMarine() : CardMarine(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, 20)
 {
-    public LoadTheCannonsMarine() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
-    {
-        CustomResources<PirateCoin>.SetCanonicalCost(this, 20);
-    }
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>(), HoverTipFactory.FromCard<CannonBallMarine>()];
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1);
-        CustomResources<PirateCoin>.Cost(this)?.UpgradeCostBy(-5);
+        MarineCmd.UpgradeCostBy(-5, this);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -36,5 +27,6 @@ public class LoadTheCannonsMarine : CardMarine
                 CardCmd.Upgrade(cardPileAddResult.Value.cardAdded);
             }
         }
+        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

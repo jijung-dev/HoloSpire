@@ -13,8 +13,6 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 public class PirateMarkMarine() : CardMarine(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PirateMarkPower>(5)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<PirateMarkPower>()];
-
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 

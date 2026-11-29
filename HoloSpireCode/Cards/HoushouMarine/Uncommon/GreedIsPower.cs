@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -17,10 +13,15 @@ public class GreedIsPowerMarine() : CardMarine(1, CardType.Skill, CardRarity.Unc
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new PowerVar<VigorPower>(2),
+        new DynamicVar("CoinThreshold", 10),
         new CalculationBaseVar(2),
         new CalculationExtraVar(2),
-        new CalculatedVar("CalculatedVigor").WithMultiplier((CardModel card, Creature? target) => CustomResources<PirateCoin>.Get(Owner.PlayerCombatState!).Amount / 10)
+        new CalculatedVar("CalculatedVigor").WithMultiplier((CardModel card, Creature? _) =>
+        {
+            if(!MarineCmd.TryGetCoinAmount(card.Owner.PlayerCombatState, out int? amount)) return 0;
+            decimal baseValue = card.DynamicVars["CoinThreshold"].BaseValue;
+            return Math.Floor(amount ?? 0 / baseValue);
+        })
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
@@ -31,7 +32,6 @@ public class GreedIsPowerMarine() : CardMarine(1, CardType.Skill, CardRarity.Unc
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        decimal amount = ((CalculatedVar)DynamicVars["CalculatedVigor"]).Calculate(cardPlay.Target);
-        await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
+        await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, ((CalculatedVar)DynamicVars["CalculatedVigor"]).Calculate(Owner.Creature), Owner.Creature, this);
     }
 }

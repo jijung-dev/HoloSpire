@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Powers;
 
-public sealed class TreasureEmpirePower : HoloSpirePower
+public sealed class TreasureEmpirePower : PowerMarine
 {
     public override PowerType Type => PowerType.Buff;
 

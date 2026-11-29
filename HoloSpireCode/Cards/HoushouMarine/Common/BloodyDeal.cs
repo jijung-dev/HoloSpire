@@ -1,7 +1,4 @@
-using BaseLib.Abstracts;
 using BaseLib.Extensions;
-
-using HoloSpire.HoloSpireCode.Resources;
 
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -13,12 +10,8 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class BloodyDealMarine : CardMarine
+public class BloodyDealMarine() : CardMarine(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, 15)
 {
-    public BloodyDealMarine() : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
-    {
-        CustomResources<PirateCoin>.SetCanonicalCost(this, 15);
-    }
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new PowerVar<VulnerablePower>(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
 
@@ -37,5 +30,6 @@ public class BloodyDealMarine : CardMarine
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
         await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
+        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

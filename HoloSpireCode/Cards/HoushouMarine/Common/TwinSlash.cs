@@ -1,7 +1,3 @@
-using BaseLib.Abstracts;
-
-using HoloSpire.HoloSpireCode.Resources;
-
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -10,17 +6,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class TwinSlashMarine : CardMarine
+public class TwinSlashMarine() : CardMarine(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy, 15)
 {
-    public TwinSlashMarine() : base(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
-    {
-        CustomResources<PirateCoin>.SetCanonicalCost(this, 15);
-    }
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override void OnUpgrade()
     {
-         DynamicVars.Damage.UpgradeValueBy(2);
-        CustomResources<PirateCoin>.Cost(this)?.UpgradeCostBy(-5);
+        DynamicVars.Damage.UpgradeValueBy(2);
+        MarineCmd.UpgradeCostBy(-5, this);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -30,5 +22,6 @@ public class TwinSlashMarine : CardMarine
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
+        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

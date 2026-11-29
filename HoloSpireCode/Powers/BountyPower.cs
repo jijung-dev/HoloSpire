@@ -10,7 +10,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace HoloSpire.HoloSpireCode.Powers;
 
-public sealed class BountyPower : HoloSpirePower
+public sealed class BountyPower : PowerMarine
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;

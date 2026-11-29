@@ -18,7 +18,7 @@ public class BountyPursuitMarine() : CardMarine(2, CardType.Attack, CardRarity.U
     [
         new CalculationBaseVar(0),
         new ExtraDamageVar(1),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? target) => target!.GetPower<BountyPower>()!.Amount )
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? target) => target?.GetPowerAmount<BountyPower>() ?? 0 )
     ];
     protected override void OnUpgrade()
     {

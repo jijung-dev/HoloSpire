@@ -23,7 +23,7 @@ public class PirateHustleMarine() : CardMarine(1, CardType.Attack, CardRarity.Un
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await MarineCmd.GainCoin(DynamicVars["Coin"].IntValue, Owner.PlayerCombatState!);
+        await MarineCmd.CoinModify(choiceContext, Owner, DynamicVars["Coin"].IntValue, this);
     }
     protected override CardLocation GetResultLocationForCardPlay()
     {

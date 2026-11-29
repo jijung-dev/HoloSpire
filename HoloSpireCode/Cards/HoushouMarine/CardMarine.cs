@@ -7,7 +7,9 @@ using HoloSpire.HoloSpireCode.Extensions;
 using HoloSpire.HoloSpireCode.Resources;
 
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Models;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
@@ -18,8 +20,12 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 /// You can also just create the class manually; just make sure to inherit from this class.
 /// </summary>
 [Pool(typeof(CardPoolMarine))]
-public abstract class CardMarine(int cost, CardType type, CardRarity rarity, TargetType target) : CustomCardModel(cost, type, rarity, target)
+public abstract class CardMarine : CustomCardModel, IHookListenerMarine
 {
+    protected CardMarine(int cost, CardType type, CardRarity rarity, TargetType target, int coinCost = 0) : base(cost, type, rarity, target)
+    {
+        if (coinCost > 0) CustomResources<PirateCoin>.SetCanonicalCost(this, coinCost);
+    }
     //Image size:
     //Normal art: 1000x760 (Using 500x380 should also work, it will simply be scaled.)
     //Full art: 606x852
@@ -32,6 +38,21 @@ public abstract class CardMarine(int cost, CardType type, CardRarity rarity, Tar
     //Uses card_portraits/card_name.png as image path. These should be smaller images.
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
     public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
+
+    public virtual Task AfterCoinModified(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    {
+        return Task.CompletedTask;
+    }
+    public virtual Task AfterCoinSpent(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    {
+        return Task.CompletedTask;
+    }
+    public virtual Task AfterCoinGained(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    {
+        return Task.CompletedTask;
+    }
+
+
     protected override void AddExtraArgsToDescription(LocString description)
     {
         base.AddExtraArgsToDescription(description);
