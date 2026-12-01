@@ -29,7 +29,7 @@ public sealed class ExtraPowderPower : PowerMarine
         {
             return 0;
         }
-        if (card.GetType() != typeof(BulletMarine) && card.GetType() != typeof(CannonBallMarine))
+        if (card is not BulletMarine && card is not CannonBallMarine)
         {
             return 0;
         }

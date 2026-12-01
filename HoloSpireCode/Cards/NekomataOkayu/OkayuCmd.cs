@@ -23,7 +23,7 @@ public static class OkayuCmd
             IRunState? runState = card.RunState ?? card.Owner.RunState;
             await CardPileCmd.Add(card, PileType.Exhaust, CardPilePosition.Bottom, null);
             //New history possible?
-            CombatManager.Instance.History.CardExhausted(combatState, card);
+            //CombatManager.Instance.History.CardExhausted(combatState, card);
             await HooksOkayu.OnCardMoguMogu(runState, combatState, choiceContext, card);
         }
     }

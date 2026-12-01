@@ -27,7 +27,7 @@ public sealed class BulletFreeDoubleDamagePower : PowerMarine
         {
             return 1;
         }
-        if (cardSource == null || cardSource.GetType() != typeof(BulletMarine))
+        if (cardSource == null || cardSource is not BulletMarine)
         {
             return 1;
         }
@@ -41,7 +41,7 @@ public sealed class BulletFreeDoubleDamagePower : PowerMarine
         {
             return false;
         }
-        if (card.GetType() != typeof(BulletMarine))
+        if (card is not BulletMarine)
         {
             return false;
         }
@@ -65,7 +65,7 @@ public sealed class BulletFreeDoubleDamagePower : PowerMarine
     }
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Owner.Creature == Owner && cardPlay.Card.GetType() == typeof(BulletMarine))
+        if (cardPlay.Card.Owner.Creature == Owner && cardPlay.Card is BulletMarine)
         {
             bool flag;
             switch (cardPlay.Card.Pile?.Type)

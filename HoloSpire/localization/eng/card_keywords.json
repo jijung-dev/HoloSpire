@@ -6,5 +6,7 @@
     "HOLOSPIRE-CHARMING.description": "On 10 Charming the next attack deal extra damage with each Charmed on the enemy, consuming 10 Charming",
     "HOLOSPIRE-CHARMING.title": "CHARMING",
     "HOLOSPIRE-CHARMED.description": "Charming attack deal extra 10% damage every stack of Charmed",
-    "HOLOSPIRE-CHARMED.title": "CHARMED"
+    "HOLOSPIRE-CHARMED.title": "CHARMED",
+    "HOLOSPIRE-SEALED.description": "Sealed cards cannot be played until upgraded.",
+    "HOLOSPIRE-SEALED.title": "Sealed"
 }

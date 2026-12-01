@@ -5,6 +5,7 @@ using BaseLib.Abstracts;
 using HoloSpire.HoloSpireCode.Resources;
 
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -20,6 +21,10 @@ public static class MarineCmd
     {
         return CustomResources<PirateCoin>.Cost(card)?.Base ?? 0;
     }
+    public static int GetCoinSpent(CardPlay cardPlay)
+    {
+        return CustomResources<PirateCoin>.AmountSpent(cardPlay);
+    }
     public static async Task CoinModify(PlayerChoiceContext choiceContext, Player owner, int amount, CardModel? cardSource)
     {
         if (!CombatManager.Instance.IsOverOrEnding)
@@ -29,7 +34,7 @@ public static class MarineCmd
 
             ICombatState? combatState = owner.Creature.CombatState;
             IRunState? runState = owner.RunState;
-            HoloCombatHistory.PiratesCoinModified(combatState!, amount, owner);
+            HoloCombatHistory.PiratesCoinModified(combatState!, amount, owner, cardSource);
             await HooksMarine.OnCoinModified(runState, combatState, choiceContext, cardSource, amount);
         }
     }

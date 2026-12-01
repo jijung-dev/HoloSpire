@@ -23,7 +23,7 @@ public partial class PirateCoin : BasicCustomResource
     public override string TexturePath => CoinIconPath;
     public override string? IconPath => CoinIconSmolPath;
     private static string PirateCoinIcon => $"[img]{CoinIconSmolPath}[/img]";
-    public static StringVar[] CoinIconVar => [new StringVar("pirateCoinIcon", PirateCoin.PirateCoinIcon)];
+    public static StringVar CoinIconVar => new StringVar("pirateCoinIcon", PirateCoinIcon);
 
     public override UnplayableReason UnplayableReason => UnplayableReason.StarCostTooHigh;
 

@@ -29,7 +29,7 @@ public sealed class CoveringFirePower : PowerMarine
         if (cardSource == null)
             return;
 
-        if (cardSource.GetType() != typeof(BulletMarine) && cardSource.GetType() != typeof(CannonBallMarine))
+        if (cardSource is not BulletMarine && cardSource is not CannonBallMarine)
             return;
 
         Flash();

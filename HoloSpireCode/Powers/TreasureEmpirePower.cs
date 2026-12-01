@@ -19,7 +19,7 @@ public sealed class TreasureEmpirePower : PowerMarine
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (cardSource != null && (cardSource.GetType() == typeof(BulletMarine) || cardSource.GetType() == typeof(CannonBallMarine)))
+        if (cardSource != null && (cardSource is BulletMarine || cardSource is CannonBallMarine))
         {
             await PowerCmd.Apply<BountyPower>(choiceContext, [target], Amount, dealer, null);
         }

@@ -30,7 +30,7 @@ public class DoubleTapMarine() : CardMarine(1, CardType.Attack, CardRarity.Uncom
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        List<CardModel> bulletCards = [.. CardPile.GetCards(Owner, PileType.Hand).Where(card => card.GetType() == typeof(BulletMarine))];
+        List<CardModel> bulletCards = [.. CardPile.GetCards(Owner, PileType.Hand).Where(card => card is BulletMarine)];
         if (bulletCards.Count >= 1 && cardPlay.Target.GetPower<BountyPower>() != null)
         {
             await CardCmd.Exhaust(choiceContext, bulletCards[0]);

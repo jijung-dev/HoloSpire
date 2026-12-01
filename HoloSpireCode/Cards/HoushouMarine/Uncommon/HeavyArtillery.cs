@@ -33,7 +33,7 @@ public class HeavyArtilleryMarine() : CardMarine(1, CardType.Attack, CardRarity.
         for (int i = 0; i < DynamicVars.Cards.IntValue; i++)
         {
             CardModel cardModel = PileType.Draw.GetPile(Owner).Cards.Where((CardModel c) =>
-                !c.Keywords.Contains(CardKeyword.Unplayable) && c.GetType() == typeof(BulletMarine))
+                !c.Keywords.Contains(CardKeyword.Unplayable) && c is BulletMarine)
                 .ToList().StableShuffle(Owner.RunState.Rng.Shuffle).FirstOrDefault()!;
 
             if (cardModel != null)

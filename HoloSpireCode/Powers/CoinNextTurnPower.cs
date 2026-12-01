@@ -11,7 +11,7 @@ public sealed class CoinNextTurnPower : PowerMarine
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    protected override IEnumerable<DynamicVar> CanonicalVars => PirateCoin.CoinIconVar;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [PirateCoin.CoinIconVar];
 
     public override async Task AfterEnergyReset(Player player)
     {

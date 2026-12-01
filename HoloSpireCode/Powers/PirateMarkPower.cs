@@ -15,7 +15,7 @@ public sealed class PirateMarkPower : PowerMarine
     public override PowerType Type => PowerType.Debuff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
-    protected override IEnumerable<DynamicVar> CanonicalVars => PirateCoin.CoinIconVar;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [PirateCoin.CoinIconVar];
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
     {

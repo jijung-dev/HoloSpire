@@ -4,6 +4,7 @@ using BaseLib.Utils;
 
 using HoloSpire.HoloSpireCode.Character;
 using HoloSpire.HoloSpireCode.Extensions;
+using HoloSpire.HoloSpireCode.Patches;
 using HoloSpire.HoloSpireCode.Resources;
 
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -24,7 +25,15 @@ public abstract class CardMarine : CustomCardModel, IHookListenerMarine
 {
     protected CardMarine(int cost, CardType type, CardRarity rarity, TargetType target, int coinCost = 0) : base(cost, type, rarity, target)
     {
-        if (coinCost > 0) CustomResources<PirateCoin>.SetCanonicalCost(this, coinCost);
+        if (coinCost > 0)
+            if (HasXCoinCost)
+            {
+                PirateCoinXCost.SetXCost(this, coinCost);
+            }
+            else
+            {
+                CustomResources<PirateCoin>.SetCanonicalCost(this, coinCost);
+            }
     }
     //Image size:
     //Normal art: 1000x760 (Using 500x380 should also work, it will simply be scaled.)
@@ -38,7 +47,6 @@ public abstract class CardMarine : CustomCardModel, IHookListenerMarine
     //Uses card_portraits/card_name.png as image path. These should be smaller images.
     public override string PortraitPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
     public override string BetaPortraitPath => $"beta/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".CardImagePath();
-
     public virtual Task AfterCoinModified(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
     {
         return Task.CompletedTask;
@@ -51,7 +59,7 @@ public abstract class CardMarine : CustomCardModel, IHookListenerMarine
     {
         return Task.CompletedTask;
     }
-
+    protected virtual bool HasXCoinCost => false;
 
     protected override void AddExtraArgsToDescription(LocString description)
     {
