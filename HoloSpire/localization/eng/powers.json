@@ -5,7 +5,7 @@
     "HOLOSPIRE-CHARMING_POWER.description": "When you reach [blue]10[/blue] [gold]Charming[/gold], your next Attack deals additional damage for each [gold]Charmed[/gold] on the enemy. Consume [blue]10[/blue] [gold]Charming[/gold].",
     "HOLOSPIRE-CHARMING_POWER.smartDescription": "When you reach [blue]10[/blue] [gold]Charming[/gold], your next Attack deals additional damage for each [gold]Charmed[/gold] on the enemy. Consume [blue]10[/blue] [gold]Charming[/gold].",
     "HOLOSPIRE-CHARMING_POWER.title": "Charming",
-    "HOLOSPIRE-BOUNTY_POWER.description": "When this enemy dies, [gold]Houshou Marine[/gold] gains [blue]2[/blue] [gold]Gold[/gold].",
+    "HOLOSPIRE-BOUNTY_POWER.description": "When this enemy dies, [gold]Houshou Marine[/gold] gains [blue]Bounty Amount[/blue] [gold]Gold[/gold].",
     "HOLOSPIRE-BOUNTY_POWER.smartDescription": "When this enemy dies, [gold]{MoneyOwner}[/gold] gains [blue]{BountyAmount}[/blue] [gold]Gold[/gold].",
     "HOLOSPIRE-BOUNTY_POWER.title": "Bounty",
     "HOLOSPIRE-CANNON_BALL_NEXT_TURN_POWER.description": "At the start of your next turn, add a [gold]Cannon Ball[/gold] to your [gold]Hand[/gold].",

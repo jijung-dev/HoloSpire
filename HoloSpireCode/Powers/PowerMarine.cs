@@ -3,6 +3,7 @@ using BaseLib.Extensions;
 
 using HoloSpire.HoloSpireCode.Extensions;
 using HoloSpire.HoloSpireCode.Resources;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -44,6 +45,10 @@ public abstract class PowerMarine : CustomPowerModel, IHookListenerMarine
     }
 
     public virtual Task AfterCoinSpent(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    {
+        return Task.CompletedTask;
+    }
+    public virtual Task AfterGoldGainedFromBounty(PlayerChoiceContext choiceContext, Creature? bountySource, int amount)
     {
         return Task.CompletedTask;
     }

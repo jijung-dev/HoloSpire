@@ -6,6 +6,7 @@ using HoloSpire.HoloSpireCode.Resources;
 
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -36,6 +37,15 @@ public static class MarineCmd
             IRunState? runState = owner.RunState;
             HoloCombatHistory.PiratesCoinModified(combatState!, amount, owner, cardSource);
             await HooksMarine.OnCoinModified(runState, combatState, choiceContext, cardSource, amount);
+        }
+    }
+    public static async Task GainedGoldFromBounty(PlayerChoiceContext choiceContext, Player owner, Creature? bountySource, int amount)
+    {
+        if (!CombatManager.Instance.IsOverOrEnding)
+        {
+            ICombatState? combatState = owner.Creature.CombatState;
+            IRunState? runState = owner.RunState;
+            await HooksMarine.OnGoldGainFromBounty(runState, combatState, choiceContext, bountySource, amount);
         }
     }
     public static int GetCoinAmount(PlayerCombatState playerCombatState)

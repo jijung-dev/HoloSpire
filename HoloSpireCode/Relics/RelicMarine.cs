@@ -1,8 +1,12 @@
 ﻿using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using BaseLib.Utils;
+
 using HoloSpire.HoloSpireCode.Character;
 using HoloSpire.HoloSpireCode.Extensions;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 
 namespace HoloSpire.HoloSpireCode.Relics;
 
@@ -15,10 +19,29 @@ namespace HoloSpire.HoloSpireCode.Relics;
 /// The [Pool] annotation marks this relic as being tied to your specific character. Inheriting from this class means
 /// that your relics don't need to invidually say which pool they should be in.
 /// </summary>
-[Pool(typeof(HoloSpireRelicPool))]
-public abstract class HoloSpireRelic : CustomRelicModel
+[Pool(typeof(MarineRelicPool))]
+public abstract class RelicMarine : CustomRelicModel, IHookListenerMarine
 {
     public override string PackedIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".RelicImagePath();
     protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
     protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
+
+    public virtual Task AfterCoinGained(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    {
+        return Task.CompletedTask;
+    }
+
+    public virtual Task AfterCoinModified(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    {
+        return Task.CompletedTask;
+    }
+
+    public virtual Task AfterCoinSpent(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    {
+        return Task.CompletedTask;
+    }
+    public virtual Task AfterGoldGainedFromBounty(PlayerChoiceContext choiceContext, Creature? bountySource, int amount)
+    {
+        return Task.CompletedTask;
+    }
 }

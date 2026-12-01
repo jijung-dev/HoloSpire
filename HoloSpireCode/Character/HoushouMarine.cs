@@ -4,11 +4,11 @@ using BaseLib.Utils.NodeFactories;
 using Godot;
 
 using HoloSpire.HoloSpireCode.Extensions;
-using HoloSpire.HoloSpireCode.Okayu.Cards;
+using HoloSpire.HoloSpireCode.Marine.Cards;
+using HoloSpire.HoloSpireCode.Relics;
 
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace HoloSpire.HoloSpireCode.Character;
 
@@ -20,28 +20,28 @@ public class HoushouMarine : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Feminine;
-    public override int StartingHp => 67;
+    public override int StartingHp => 60;
 
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<CatBiteOkayu>(),
-        ModelDb.Card<CookingOkayu>(),
-        ModelDb.Card<StrikeOkayu>(),
-        ModelDb.Card<StrikeOkayu>(),
-        ModelDb.Card<StrikeOkayu>(),
-        ModelDb.Card<StrikeOkayu>(),
-        ModelDb.Card<DefendOkayu>(),
-        ModelDb.Card<DefendOkayu>(),
-        ModelDb.Card<DefendOkayu>(),
-        ModelDb.Card<DefendOkayu>(),
+        ModelDb.Card<GinkoMarine>(),
+        ModelDb.Card<PistolBarrageMarine>(),
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<DefendMarine>(),
+        ModelDb.Card<DefendMarine>(),
+        ModelDb.Card<DefendMarine>(),
+        ModelDb.Card<DefendMarine>(),
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>
     [
-        ModelDb.Relic<BurningBlood>()
+        ModelDb.Relic<GoldenRemedyMarine>()
     ];
 
     public override CardPoolModel CardPool => ModelDb.CardPool<CardPoolMarine>();
-    public override RelicPoolModel RelicPool => ModelDb.RelicPool<HoloSpireRelicPool>();
+    public override RelicPoolModel RelicPool => ModelDb.RelicPool<MarineRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<HoloSpirePotionPool>();
 
     public override Control CustomIcon

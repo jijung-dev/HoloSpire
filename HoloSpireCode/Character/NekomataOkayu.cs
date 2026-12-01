@@ -38,7 +38,7 @@ public class NekomataOkayu : PlaceholderCharacterModel
     ];
     
     public override CardPoolModel CardPool => ModelDb.CardPool<CardPoolOkayu>();
-    public override RelicPoolModel RelicPool => ModelDb.RelicPool<HoloSpireRelicPool>();
+    public override RelicPoolModel RelicPool => ModelDb.RelicPool<MarineRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<HoloSpirePotionPool>();
     
     public override Control CustomIcon

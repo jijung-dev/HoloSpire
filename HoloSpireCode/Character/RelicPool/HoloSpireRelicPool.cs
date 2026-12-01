@@ -4,7 +4,7 @@ using Godot;
 
 namespace HoloSpire.HoloSpireCode.Character;
 
-public class HoloSpireRelicPool : CustomRelicPoolModel
+public class MarineRelicPool : CustomRelicPoolModel
 {
     public override Color LabOutlineColor => NekomataOkayu.Color;
 
