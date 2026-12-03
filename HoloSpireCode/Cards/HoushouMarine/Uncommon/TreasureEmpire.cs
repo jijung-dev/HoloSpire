@@ -10,17 +10,17 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class TreasureEmpireMarine() : CardMarine(3, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class TreasureEmpireMarine() : CardMarine(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TreasureEmpirePower>(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>(), HoverTipFactory.FromCard<CannonBallMarine>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         AddKeyword(CardKeyword.Innate);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<TreasureEmpirePower>(choiceContext, Owner.Creature, DynamicVars.Power<TreasureEmpirePower>().BaseValue, Owner.Creature, this);

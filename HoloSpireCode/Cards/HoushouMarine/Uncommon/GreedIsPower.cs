@@ -18,19 +18,21 @@ public class GreedIsPowerMarine() : CardMarine(1, CardType.Skill, CardRarity.Unc
         new CalculationExtraVar(2),
         new CalculatedVar("CalculatedVigor").WithMultiplier((CardModel card, Creature? _) =>
         {
-            if(!MarineCmd.TryGetCoinAmount(card.Owner.PlayerCombatState, out int? amount)) return 0;
-            decimal baseValue = card.DynamicVars["CoinThreshold"].BaseValue;
-            return Math.Floor(amount ?? 0 / baseValue);
+            if (!MarineCmd.TryGetCoinAmount(card.Owner.PlayerCombatState, out int? amount))
+                return 0;
+
+            decimal threshold = card.DynamicVars["CoinThreshold"].BaseValue;
+            return Math.Floor((amount ?? 0) / threshold);
         })
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, ((CalculatedVar)DynamicVars["CalculatedVigor"]).Calculate(Owner.Creature), Owner.Creature, this);
     }

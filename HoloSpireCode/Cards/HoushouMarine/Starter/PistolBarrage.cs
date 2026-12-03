@@ -6,17 +6,16 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class PistolBarrageMarine() : CardMarine(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, 15)
+public class PistolBarrageMarine() : CardMarine(0, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy, 10)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Damage.UpgradeValueBy(4);
-        MarineCmd.UpgradeCostBy(-5, this);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
@@ -24,6 +23,5 @@ public class PistolBarrageMarine() : CardMarine(1, CardType.Attack, CardRarity.B
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

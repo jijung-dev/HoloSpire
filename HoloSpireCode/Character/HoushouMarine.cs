@@ -20,19 +20,19 @@ public class HoushouMarine : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Feminine;
-    public override int StartingHp => 60;
+    public override int StartingHp => 69;
 
     public override IEnumerable<CardModel> StartingDeck => [
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<StrikeMarine>(),
+        ModelDb.Card<DefendMarine>(),
+        ModelDb.Card<DefendMarine>(),
+        ModelDb.Card<DefendMarine>(),
+        ModelDb.Card<DefendMarine>(),
         ModelDb.Card<GinkoMarine>(),
         ModelDb.Card<PistolBarrageMarine>(),
-        ModelDb.Card<StrikeMarine>(),
-        ModelDb.Card<StrikeMarine>(),
-        ModelDb.Card<StrikeMarine>(),
-        ModelDb.Card<StrikeMarine>(),
-        ModelDb.Card<DefendMarine>(),
-        ModelDb.Card<DefendMarine>(),
-        ModelDb.Card<DefendMarine>(),
-        ModelDb.Card<DefendMarine>(),
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>

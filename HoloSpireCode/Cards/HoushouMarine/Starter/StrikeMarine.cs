@@ -10,9 +10,9 @@ public class StrikeMarine() : CardMarine(1, CardType.Attack, CardRarity.Basic, T
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
-    protected override void OnUpgrade() =>  DynamicVars.Damage.UpgradeValueBy(3);
+    protected override void OnUpgradeMarine() =>  DynamicVars.Damage.UpgradeValueBy(3);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)

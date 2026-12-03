@@ -12,9 +12,9 @@ public class BountyExecutionMarine() : CardMarine(3, CardType.Skill, CardRarity.
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BountyPower>()];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override void OnUpgradeMarine() => EnergyCost.UpgradeBy(-1);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         int num = cardPlay.Target.IsAlive ? cardPlay.Target.GetPowerAmount<BountyPower>() : 0;

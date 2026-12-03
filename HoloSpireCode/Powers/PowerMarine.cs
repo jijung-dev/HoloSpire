@@ -4,6 +4,7 @@ using BaseLib.Extensions;
 using HoloSpire.HoloSpireCode.Extensions;
 using HoloSpire.HoloSpireCode.Resources;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -34,21 +35,21 @@ public abstract class PowerMarine : CustomPowerModel, IHookListenerMarine
     /// </summary>
     public abstract override PowerStackType StackType { get; }
 
-    public virtual Task AfterCoinGained(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    public virtual Task AfterCoinGained(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
         return Task.CompletedTask;
     }
 
-    public virtual Task AfterCoinModified(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    public virtual Task AfterCoinModified(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
         return Task.CompletedTask;
     }
 
-    public virtual Task AfterCoinSpent(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    public virtual Task AfterCoinSpent(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
         return Task.CompletedTask;
     }
-    public virtual Task AfterGoldGainedFromBounty(PlayerChoiceContext choiceContext, Creature? bountySource, int amount)
+    public virtual Task AfterGoldGainedFromBounty(PlayerChoiceContext choiceContext, Player owner, Creature? bountySource, int amount)
     {
         return Task.CompletedTask;
     }

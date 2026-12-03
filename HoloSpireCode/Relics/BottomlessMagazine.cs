@@ -31,7 +31,7 @@ public sealed class BottomlessMagazineMarine : RelicMarine
 
     public override int DisplayAmount => CardsPlayedThisTurn;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
 
     private int CardsPlayedThisTurn
     {

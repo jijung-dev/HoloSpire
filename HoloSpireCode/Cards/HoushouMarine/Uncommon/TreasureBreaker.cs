@@ -16,14 +16,14 @@ public class TreasureBreakerMarine() : CardMarine(2, CardType.Attack, CardRarity
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12, ValueProp.Move), new PowerVar<BountyPower>(2), new PowerVar<VulnerablePower>(2)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BountyPower>(), HoverTipFactory.FromPower<VulnerablePower>()];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Power<BountyPower>().UpgradeValueBy(1);
         DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
         DynamicVars.Damage.UpgradeValueBy(3);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)

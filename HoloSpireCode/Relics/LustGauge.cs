@@ -1,5 +1,6 @@
 using HoloSpire.HoloSpireCode.Resources;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
@@ -12,46 +13,38 @@ namespace HoloSpire.HoloSpireCode.Relics;
 public sealed class LustGaugeMarine : RelicMarine
 {
     private bool _usedThisCombat;
-    public bool _isActivating;
-    public int _coinSpent;
+    private bool _isActivating;
+    private int _coinSpent;
 
-    public override bool ShowCounter => true;
+    public override RelicRarity Rarity => RelicRarity.Rare;
 
-    public override int DisplayAmount
-    {
-        get
-        {
-            if (!IsActivating)
-            {
-                return CoinSpent % DynamicVars["Coins"].IntValue;
-            }
+    public override bool ShowCounter => !UsedThisCombat || IsActivating;
 
-            return DynamicVars["Coins"].IntValue;
-        }
-    }
+    public override int DisplayAmount =>
+        IsActivating ? DynamicVars["Coins"].IntValue : CoinSpent;
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        PirateCoin.CoinIconVar,
+        new DynamicVar("Coins", 100),
+        new HealVar(4)
+    ];
+
     public bool UsedThisCombat
     {
-        get
-        {
-            return _usedThisCombat;
-        }
+        get => _usedThisCombat;
         private set
         {
-            if (_usedThisCombat != value)
-            {
-                AssertMutable();
-                _usedThisCombat = value;
-            }
+            AssertMutable();
+            _usedThisCombat = value;
+            UpdateDisplay();
         }
     }
 
     public bool IsActivating
     {
-        get
-        {
-            return _isActivating;
-        }
-        set
+        get => _isActivating;
+        private set
         {
             AssertMutable();
             _isActivating = value;
@@ -61,11 +54,8 @@ public sealed class LustGaugeMarine : RelicMarine
 
     public int CoinSpent
     {
-        get
-        {
-            return _coinSpent;
-        }
-        set
+        get => _coinSpent;
+        private set
         {
             AssertMutable();
             _coinSpent = value;
@@ -73,65 +63,53 @@ public sealed class LustGaugeMarine : RelicMarine
         }
     }
 
-    public override RelicRarity Rarity => RelicRarity.Rare;
-
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        PirateCoin.CoinIconVar,
-        new DynamicVar("Coins", 100),
-        new HealVar(4)
-    ];
-
-    public void UpdateDisplay()
+    private void UpdateDisplay()
     {
-        if (IsActivating)
-        {
-            Status = RelicStatus.Normal;
-        }
-        else
-        {
-            int intValue = DynamicVars["Coins"].IntValue;
-            Status = (CoinSpent == intValue - 1) ? RelicStatus.Active : RelicStatus.Normal;
-        }
+        bool almostReady = !UsedThisCombat && !IsActivating
+            && CoinSpent >= DynamicVars["Coins"].IntValue - 10;
 
+        Status = almostReady ? RelicStatus.Active : RelicStatus.Normal;
         InvokeDisplayAmountChanged();
     }
-    public override async Task AfterCoinSpent(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+
+    public override async Task AfterCoinSpent(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
-        if (UsedThisCombat) return;
+        if (owner != Owner || UsedThisCombat) return;
 
         CoinSpent += amount;
-        if (CoinSpent >= DynamicVars["Coins"].IntValue)
-        {
-            _ = TaskHelper.RunSafely(DoActivateVisuals());
-            await CreatureCmd.Heal(Owner.Creature, DynamicVars.Heal.BaseValue);
-            CoinSpent = 0;
-            UsedThisCombat = true;
-        }
+        if (CoinSpent < DynamicVars["Coins"].IntValue) return;
 
-        InvokeDisplayAmountChanged();
+        // Update state first, so it stays correct even if something below fails
+        UsedThisCombat = true;
+        CoinSpent = 0;
+
+        _ = TaskHelper.RunSafely(DoActivateVisuals());
+        await CreatureCmd.Heal(Owner.Creature, DynamicVars.Heal.BaseValue);
     }
 
-    public async Task DoActivateVisuals()
+    private async Task DoActivateVisuals()
     {
         IsActivating = true;
         Flash();
         await Cmd.Wait(1f);
         IsActivating = false;
     }
+
     public override Task AfterRoomEntered(AbstractRoom room)
     {
-        if (!(room is CombatRoom))
-        {
-            return Task.CompletedTask;
-        }
-        UsedThisCombat = false;
+        if (room is CombatRoom) Reset();
         return Task.CompletedTask;
     }
-    public override Task AfterCombatEnd(CombatRoom _)
+
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        Reset();
+        return Task.CompletedTask;
+    }
+
+    private void Reset()
     {
         UsedThisCombat = false;
         CoinSpent = 0;
-        return Task.CompletedTask;
     }
 }

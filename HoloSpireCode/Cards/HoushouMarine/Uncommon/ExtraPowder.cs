@@ -15,12 +15,12 @@ public class ExtraPowderMarine() : CardMarine(1, CardType.Power, CardRarity.Unco
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ExtraPowderPower>(4)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>(), HoverTipFactory.FromCard<CannonBallMarine>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Power<ExtraPowderPower>().UpgradeValueBy(2);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<ExtraPowderPower>(choiceContext, Owner.Creature, DynamicVars.Power<ExtraPowderPower>().BaseValue, Owner.Creature, this);

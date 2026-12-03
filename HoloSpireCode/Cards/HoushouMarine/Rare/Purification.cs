@@ -12,9 +12,9 @@ public class PurificationMarine() : CardMarine(3, CardType.Skill, CardRarity.Rar
 {
     protected override bool IsPlayable => IsUpgraded;
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeywordMarine.Sealed, CardKeyword.Exhaust];
-    protected override void OnUpgrade() => RemoveKeyword(CardKeywordMarine.Sealed);
+    protected override void OnUpgradeMarine() => RemoveKeyword(CardKeywordMarine.Sealed);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         List<PowerModel> powerToRemove = new();

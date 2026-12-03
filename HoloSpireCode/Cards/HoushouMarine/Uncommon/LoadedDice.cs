@@ -14,14 +14,13 @@ public class LoadedDiceMarine() : CardMarine(0, CardType.Skill, CardRarity.Uncom
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
-        MarineCmd.UpgradeCostBy(-5, this);
+        MarineCmd.UpgradeCostBy(-5);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<BulletFreeDoubleDamagePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
-        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

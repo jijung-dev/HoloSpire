@@ -15,12 +15,12 @@ public class GoldenOpportunityMarine() : CardMarine(0, CardType.Skill, CardRarit
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(0)];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Power<StrengthPower>().UpgradeValueBy(1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         int spent = MarineCmd.GetCoinSpent(cardPlay);
         int strength = (spent / 10) + DynamicVars.Power<StrengthPower>().IntValue;

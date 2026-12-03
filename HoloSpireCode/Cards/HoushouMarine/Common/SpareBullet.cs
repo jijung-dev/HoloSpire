@@ -12,12 +12,12 @@ public class SpareBulletMarine() : CardMarine(1, CardType.Attack, CardRarity.Com
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Damage.UpgradeValueBy(3);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await BulletMarine.CreateInHand(Owner, CombatState!);
@@ -26,6 +26,5 @@ public class SpareBulletMarine() : CardMarine(1, CardType.Attack, CardRarity.Com
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

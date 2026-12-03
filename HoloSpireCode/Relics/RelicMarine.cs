@@ -5,6 +5,7 @@ using BaseLib.Utils;
 using HoloSpire.HoloSpireCode.Character;
 using HoloSpire.HoloSpireCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
@@ -26,21 +27,21 @@ public abstract class RelicMarine : CustomRelicModel, IHookListenerMarine
     protected override string PackedIconOutlinePath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".RelicImagePath();
     protected override string BigIconPath => $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".BigRelicImagePath();
 
-    public virtual Task AfterCoinGained(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    public virtual Task AfterCoinGained(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
         return Task.CompletedTask;
     }
 
-    public virtual Task AfterCoinModified(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    public virtual Task AfterCoinModified(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
         return Task.CompletedTask;
     }
 
-    public virtual Task AfterCoinSpent(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    public virtual Task AfterCoinSpent(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
         return Task.CompletedTask;
     }
-    public virtual Task AfterGoldGainedFromBounty(PlayerChoiceContext choiceContext, Creature? bountySource, int amount)
+    public virtual Task AfterGoldGainedFromBounty(PlayerChoiceContext choiceContext, Player owner, Creature? bountySource, int amount)
     {
         return Task.CompletedTask;
     }

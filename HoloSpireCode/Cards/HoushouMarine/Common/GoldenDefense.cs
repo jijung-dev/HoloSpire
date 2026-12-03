@@ -9,12 +9,11 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 public class GoldenDefenseMarine() : CardMarine(1, CardType.Skill, CardRarity.Common, TargetType.Self, 10)
 {
     public override bool GainsBlock => true;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
-    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2);
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(11, ValueProp.Move)];
+    protected override void OnUpgradeMarine() => DynamicVars.Block.UpgradeValueBy(4);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
-        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

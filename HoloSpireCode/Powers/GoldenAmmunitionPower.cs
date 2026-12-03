@@ -1,6 +1,7 @@
 using HoloSpire.HoloSpireCode.Resources;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -15,8 +16,9 @@ public sealed class GoldenAmmunitionPower : PowerMarine
     public override PowerStackType StackType => PowerStackType.Counter;
     protected override IEnumerable<DynamicVar> CanonicalVars => [PirateCoin.CoinIconVar];
 
-    public override async Task AfterCoinModified(PlayerChoiceContext choiceContext, CardModel? cardSource, int amount)
+    public override async Task AfterCoinModified(PlayerChoiceContext choiceContext, Player owner, CardModel? cardSource, int amount)
     {
+        if (owner != Owner.Player) return;
         IReadOnlyList<Creature> hittableEnemies = CombatState.HittableEnemies;
         if (hittableEnemies.Count != 0)
         {

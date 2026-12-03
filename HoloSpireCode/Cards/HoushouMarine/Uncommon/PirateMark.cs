@@ -14,9 +14,9 @@ public class PirateMarkMarine() : CardMarine(1, CardType.Skill, CardRarity.Uncom
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PirateMarkPower>(5)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
+    protected override void OnUpgradeMarine() => RemoveKeyword(CardKeyword.Exhaust);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await PowerCmd.Apply<PirateMarkPower>(choiceContext, cardPlay.Target!, DynamicVars.Power<PirateMarkPower>().BaseValue, Owner.Creature, this);

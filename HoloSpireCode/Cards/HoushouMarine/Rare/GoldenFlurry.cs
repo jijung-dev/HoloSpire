@@ -11,12 +11,12 @@ public class GoldenFlurryMarine() : CardMarine(1, CardType.Attack, CardRarity.Ra
     protected override bool HasXCoinCost => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         int spent = MarineCmd.GetCoinSpent(cardPlay);
         int amount = spent / 10;

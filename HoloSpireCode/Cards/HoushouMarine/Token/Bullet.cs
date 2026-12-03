@@ -15,11 +15,11 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 [Pool(typeof(TokenCardPool))]
 public class BulletMarine() : CardMarine(1, CardType.Attack, CardRarity.Token, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move)];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
-    protected override void OnUpgrade() =>  DynamicVars.Damage.UpgradeValueBy(2);
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override void OnUpgradeMarine() => DynamicVars.Damage.UpgradeValueBy(2);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
@@ -27,6 +27,12 @@ public class BulletMarine() : CardMarine(1, CardType.Attack, CardRarity.Token, T
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
+    }
+    public override Task BeforeFlush(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player != Owner) return Task.CompletedTask;
+        DynamicVars.Damage.UpgradeValueBy(1);
+        return Task.CompletedTask;
     }
     public static async Task<CardModel?> CreateInHand(Player owner, ICombatState combatState, Player? creator = null)
     {

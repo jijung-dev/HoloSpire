@@ -13,12 +13,12 @@ public class GoldenAmmunitionMarine() : CardMarine(2, CardType.Power, CardRarity
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<GoldenAmmunitionPower>(6)];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Power<GoldenAmmunitionPower>().UpgradeValueBy(2);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<GoldenAmmunitionPower>(choiceContext, Owner.Creature, DynamicVars.Power<GoldenAmmunitionPower>().BaseValue, Owner.Creature, this);

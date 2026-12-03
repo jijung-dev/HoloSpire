@@ -9,9 +9,9 @@ public class ReloadMarine() : CardMarine(1, CardType.Skill, CardRarity.Rare, Tar
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>()];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);
+    protected override void OnUpgradeMarine() => AddKeyword(CardKeyword.Retain);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         int num = CardPile.MaxCardsInHand - CardPile.GetCards(Owner, PileType.Hand).Count();

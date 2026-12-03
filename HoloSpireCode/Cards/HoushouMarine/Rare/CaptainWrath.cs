@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class CaptainWrathMarine() : CardMarine(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class CaptainWrathMarine() : CardMarine(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -21,12 +21,12 @@ public class CaptainWrathMarine() : CardMarine(2, CardType.Attack, CardRarity.Ra
         CombatManager.Instance.History.Entries.OfType<PiratesCoinSpentEntry>().Where((PiratesCoinSpentEntry e) => e.Actor == card.Owner.Creature).Sum((PiratesCoinSpentEntry e) => e.Amount))
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
-        RemoveKeyword(CardKeyword.Exhaust);
+        EnergyCost.UpgradeBy(-1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.CalculatedDamage.Calculate(Owner.Creature))

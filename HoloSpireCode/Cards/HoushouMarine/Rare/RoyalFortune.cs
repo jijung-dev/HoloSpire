@@ -11,9 +11,9 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 public class RoyalFortuneMarine() : CardMarine(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
-    protected override void OnUpgrade() => AddKeyword(CardKeyword.Innate);
+    protected override void OnUpgradeMarine() => AddKeyword(CardKeyword.Innate);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<RoyalFortunePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);

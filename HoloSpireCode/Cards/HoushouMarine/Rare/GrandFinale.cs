@@ -9,29 +9,27 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class GrandFinaleMarine() : CardMarine(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+public class GrandFinaleMarine() : CardMarine(1, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>()];
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(3, ValueProp.Move),
+        new DamageVar(7, ValueProp.Move),
         new CalculationBaseVar(0),
         new CalculationExtraVar(1),
         new CalculatedVar("CalculatedBullet").WithMultiplier((CardModel card, Creature? _) =>
-            PileType.Hand.GetPile(card.Owner).Cards.Concat(PileType.Draw.GetPile(card.Owner).Cards).Concat(PileType.Discard.GetPile(card.Owner).Cards).Count(c => c is BulletMarine))
+            PileType.Hand.GetPile(card.Owner).Cards.Count(c => c is BulletMarine))
     ];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Damage.UpgradeValueBy(3);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         List<CardModel> bullets =
         [
             .. PileType.Hand.GetPile(Owner).Cards,
-            .. PileType.Draw.GetPile(Owner).Cards,
-            .. PileType.Discard.GetPile(Owner).Cards
         ];
 
         bullets = bullets.Where(c => c is BulletMarine).ToList();

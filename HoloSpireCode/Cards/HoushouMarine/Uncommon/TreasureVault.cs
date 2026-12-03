@@ -9,12 +9,12 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class TreasureVaultMarine() : CardMarine(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class TreasureVaultMarine() : CardMarine(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<CoinNextTurnPower>(10)];
-    protected override void OnUpgrade() => DynamicVars.Power<CoinNextTurnPower>().UpgradeValueBy(5);
+    protected override void OnUpgradeMarine() => DynamicVars.Power<CoinNextTurnPower>().UpgradeValueBy(5);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         await MarineCmd.CoinModify(choiceContext, Owner, 10, this);

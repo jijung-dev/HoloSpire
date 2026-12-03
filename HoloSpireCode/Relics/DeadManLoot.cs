@@ -14,7 +14,7 @@ public sealed class DeadManLootMarine : RelicMarine
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         PirateCoin.CoinIconVar,
-        new GoldVar(20),
+        new GoldVar(10),
         new DynamicVar("Coins", 20)
     ];
 

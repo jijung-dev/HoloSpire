@@ -2,6 +2,7 @@ using HoloSpire.HoloSpireCode.Powers;
 
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -17,12 +18,12 @@ public class DoubleTapMarine() : CardMarine(1, CardType.Attack, CardRarity.Uncom
         new DamageVar(8, ValueProp.Move),
     ];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>()];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Damage.UpgradeValueBy(2);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
@@ -30,15 +31,13 @@ public class DoubleTapMarine() : CardMarine(1, CardType.Attack, CardRarity.Uncom
             .Targeting(cardPlay.Target)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
-        List<CardModel> bulletCards = [.. CardPile.GetCards(Owner, PileType.Hand).Where(card => card is BulletMarine)];
-        if (bulletCards.Count >= 1 && cardPlay.Target.GetPower<BountyPower>() != null)
+
+        var cardModel = PileType.Hand.GetPile(Owner).Cards.Where((CardModel c) =>
+            !c.Keywords.Contains(CardKeyword.Unplayable) && c is BulletMarine)
+            .ToList().StableShuffle(Owner.RunState.Rng.Shuffle).FirstOrDefault();
+        if (cardModel != null && cardPlay.Target.GetPower<BountyPower>() != null)
         {
-            await CardCmd.Exhaust(choiceContext, bulletCards[0]);
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this, cardPlay)
-            .Targeting(cardPlay.Target)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(choiceContext);
+            await CardCmd.AutoPlay(choiceContext, cardModel, null);
         }
     }
 }

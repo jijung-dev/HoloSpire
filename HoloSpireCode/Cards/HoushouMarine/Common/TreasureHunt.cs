@@ -9,13 +9,13 @@ public class TreasureHuntMarine() : CardMarine(1, CardType.Skill, CardRarity.Com
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Coin", 10), new CardsVar(1)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars["Coin"].UpgradeValueBy(5);
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await MarineCmd.CoinModify(choiceContext, Owner, DynamicVars["Coin"].IntValue, this);
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);

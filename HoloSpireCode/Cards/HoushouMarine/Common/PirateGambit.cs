@@ -9,11 +9,10 @@ public class PirateGambitMarine() : CardMarine(1, CardType.Skill, CardRarity.Com
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade() => DynamicVars.Energy.UpgradeValueBy(1);
+    protected override void OnUpgradeMarine() => DynamicVars.Energy.UpgradeValueBy(1);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
-        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

@@ -20,12 +20,12 @@ public class BountyPursuitMarine() : CardMarine(2, CardType.Attack, CardRarity.U
         new ExtraDamageVar(1),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? target) => target?.GetPowerAmount<BountyPower>() ?? 0 )
     ];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.CalculatedDamage)

@@ -9,13 +9,13 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 public class DirtyDealMarine() : CardMarine(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move), new DynamicVar("Coin", 5)];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars["Coin"].UpgradeValueBy(5);
         DynamicVars.Damage.UpgradeValueBy(1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await MarineCmd.CoinModify(choiceContext, Owner, DynamicVars["Coin"].IntValue, this);

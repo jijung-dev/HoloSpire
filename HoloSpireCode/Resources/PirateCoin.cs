@@ -4,11 +4,11 @@ using Godot;
 
 using HoloSpire.HoloSpireCode.Character;
 using HoloSpire.HoloSpireCode.Extensions;
+
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 
 namespace HoloSpire.HoloSpireCode.Resources;
 
@@ -26,11 +26,12 @@ public partial class PirateCoin : BasicCustomResource
     public static StringVar CoinIconVar => new StringVar("pirateCoinIcon", PirateCoinIcon);
 
     public override UnplayableReason UnplayableReason => UnplayableReason.StarCostTooHigh;
-
     public override bool ShouldShowDisplay()
     {
-        return Owner?.Character is HoushouMarine;
+        if (Owner?.Character is HoushouMarine) return true;
+        return base.ShouldShowDisplay();
     }
+
     public override HoverTip? MakeTip()
     {
         LocString locString = new LocString("static_hover_tips", Id + ".title");

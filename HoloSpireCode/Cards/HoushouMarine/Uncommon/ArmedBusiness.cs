@@ -15,12 +15,12 @@ public class ArmedBusinessMarine() : CardMarine(2, CardType.Power, CardRarity.Un
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ArmedBusinessPower>(5)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>(), HoverTipFactory.FromCard<CannonBallMarine>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<ArmedBusinessPower>(choiceContext, Owner.Creature, DynamicVars.Power<ArmedBusinessPower>().BaseValue, Owner.Creature, this);

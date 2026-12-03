@@ -14,9 +14,9 @@ public class DoubleEdgedBountyMarine() : CardMarine(1, CardType.Attack, CardRari
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BountyPower>()];
 
-    protected override void OnUpgrade() =>  DynamicVars.Damage.UpgradeValueBy(2);
+    protected override void OnUpgradeMarine() =>  DynamicVars.Damage.UpgradeValueBy(2);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         int hitCount = cardPlay.Target.GetPower<BountyPower>() != null ? 2 : 1;

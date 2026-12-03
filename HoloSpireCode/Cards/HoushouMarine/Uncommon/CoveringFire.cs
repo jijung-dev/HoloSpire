@@ -15,12 +15,12 @@ public class CoveringFireMarine() : CardMarine(1, CardType.Power, CardRarity.Unc
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<CoveringFirePower>(3)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>(), HoverTipFactory.FromCard<CannonBallMarine>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars.Power<CoveringFirePower>().UpgradeValueBy(2);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<CoveringFirePower>(choiceContext, Owner.Creature, DynamicVars.Power<CoveringFirePower>().BaseValue, Owner.Creature, this);

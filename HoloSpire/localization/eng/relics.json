@@ -1,8 +1,8 @@
 {
-    "HOLOSPIRE-GOLDEN_REMEDY_MARINE.description": "For every [blue]{Gold}[/blue] [gold]Gold[/gold] spent, heal [green]{Heal}[/green] HP.",
+    "HOLOSPIRE-GOLDEN_REMEDY_MARINE.description": "At the start of each combat, gain [blue]{Coins}[/blue]{pirateCoinIcon}. For every [blue]{Gold}[/blue]{pirateCoinIcon} spent, heal [green]{Heal}[/green] HP.",
     "HOLOSPIRE-GOLDEN_REMEDY_MARINE.flavor": "Houshou Marine's secret stash. She claims it's for treasure hunting expenses, but somehow it always pays for medicine.",
     "HOLOSPIRE-GOLDEN_REMEDY_MARINE.title": "Golden Remedy",
-    "HOLOSPIRE-GOLDEN_PANACEA_MARINE.description": "For every [blue]{Gold}[/blue] [gold]Gold[/gold] spent, heal [green]{Heal}[/green] HP.",
+    "HOLOSPIRE-GOLDEN_PANACEA_MARINE.description": "At the start of each combat, gain [blue]{Coins}[/blue]{pirateCoinIcon}. For every [blue]{Gold}[/blue] [gold]Gold[/gold] spent, heal [green]{Heal}[/green] HP.",
     "HOLOSPIRE-GOLDEN_PANACEA_MARINE.flavor": "Marine's secret stash, now with an even bigger medical budget. The Captain still insists it's for treasure hunting.",
     "HOLOSPIRE-GOLDEN_PANACEA_MARINE.title": "Golden Panacea",
     "HOLOSPIRE-CAPTAIN_ARSENAL_MARINE.description": "At the start of each combat, add [blue]{Bullets}[/blue] [gold]{Bullets:plural:Bullet|Bullets}[/gold] into your [gold]Hand[/gold].",

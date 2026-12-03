@@ -13,12 +13,12 @@ public class TakaraMarine() : CardMarine(1, CardType.Power, CardRarity.Uncommon,
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TakaraPower>(5)];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         AddKeyword(CardKeyword.Innate);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<TakaraPower>(choiceContext, Owner.Creature, DynamicVars.Power<TakaraPower>().BaseValue, Owner.Creature, this);

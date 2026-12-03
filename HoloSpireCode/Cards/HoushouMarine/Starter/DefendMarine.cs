@@ -11,9 +11,9 @@ public class DefendMarine() : CardMarine(1, CardType.Skill, CardRarity.Basic, Ta
     public override bool GainsBlock => true;
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
-    protected override void OnUpgrade() =>  DynamicVars.Block.UpgradeValueBy(3);
+    protected override void OnUpgradeMarine() =>  DynamicVars.Block.UpgradeValueBy(3);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
     }

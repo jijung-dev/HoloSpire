@@ -15,9 +15,9 @@ public class DesperateBargainMarine() : CardMarine(2, CardType.Power, CardRarity
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<StrengthPower>()];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DesperateBargainPower>(1), new PowerVar<StrengthPower>(5)];
-    protected override void OnUpgrade() => DynamicVars.Power<StrengthPower>().UpgradeValueBy(-2);
+    protected override void OnUpgradeMarine() => DynamicVars.Power<StrengthPower>().UpgradeValueBy(-2);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "PowerUp", Owner.Character.PowerUpAnimDelay);
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, -DynamicVars.Power<StrengthPower>().BaseValue, Owner.Creature, this);

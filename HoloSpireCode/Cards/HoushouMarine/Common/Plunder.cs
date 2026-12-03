@@ -16,13 +16,13 @@ public class PlunderMarine() : CardMarine(0, CardType.Skill, CardRarity.Common, 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BountyPower>(2), new PowerVar<VulnerablePower>(1), new DynamicVar("Coin", 10)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         DynamicVars["Coin"].UpgradeValueBy(5);
         DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);

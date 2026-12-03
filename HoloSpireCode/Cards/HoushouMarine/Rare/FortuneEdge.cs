@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace HoloSpire.HoloSpireCode.Marine.Cards;
 
-public class FortuneEdgeMarine() : CardMarine(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class FortuneEdgeMarine() : CardMarine(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy, 20)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -21,12 +21,12 @@ public class FortuneEdgeMarine() : CardMarine(1, CardType.Attack, CardRarity.Rar
         })
     ];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
         AddKeyword(CardKeyword.Retain);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.CalculatedDamage.Calculate(Owner.Creature))

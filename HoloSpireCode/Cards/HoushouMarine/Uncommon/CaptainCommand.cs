@@ -8,13 +8,12 @@ namespace HoloSpire.HoloSpireCode.Marine.Cards;
 public class CaptainCommandMarine() : CardMarine(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self, 20)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
-    protected override void OnUpgrade() => MarineCmd.UpgradeCostBy(-5, this);
+    protected override void OnUpgradeMarine() => MarineCmd.UpgradeCostBy(-5);
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
         await CardPileCmd.Draw(choiceContext, 1, Owner);
         await PlayerCmd.GainEnergy(1, Owner);
-        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }

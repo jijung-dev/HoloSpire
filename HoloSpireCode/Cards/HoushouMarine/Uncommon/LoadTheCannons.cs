@@ -10,12 +10,12 @@ public class LoadTheCannonsMarine() : CardMarine(0, CardType.Skill, CardRarity.U
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<BulletMarine>(), HoverTipFactory.FromCard<CannonBallMarine>()];
 
-    protected override void OnUpgrade()
+    protected override void OnUpgradeMarine()
     {
-        MarineCmd.UpgradeCostBy(-5, this);
+        MarineCmd.UpgradeCostBy(-5);
     }
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    protected override async Task OnPlayMarine(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         List<CardModel> bulletCards = [.. CardPile.GetCards(Owner, PileType.Hand).Where(card => card is BulletMarine)];
         await CreatureCmd.TriggerAnim(Owner.Creature, "Cast", Owner.Character.CastAnimDelay);
@@ -27,6 +27,5 @@ public class LoadTheCannonsMarine() : CardMarine(0, CardType.Skill, CardRarity.U
                 CardCmd.Upgrade(cardPileAddResult.Value.cardAdded);
             }
         }
-        await MarineCmd.CoinModify(choiceContext, Owner, -MarineCmd.GetCost(this), this);
     }
 }
